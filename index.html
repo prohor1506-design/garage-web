@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { background-color: #1a1a1a; color: white; font-family: sans-serif; margin: 0; padding: 15px; }
+        .header { text-align: center; margin-bottom: 20px; }
+        .card { background: #2d2d2d; border-radius: 12px; padding: 15px; margin-bottom: 15px; display: flex; align-items: center; }
+        .card img { width: 80px; height: 80px; border-radius: 8px; margin-right: 15px; object-fit: cover; }
+        .info { flex-grow: 1; }
+        .price { color: #4CAF50; font-weight: bold; font-size: 1.2em; }
+        .btn { background: #0088cc; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>Гараж Маркет 🛒</h2>
+        <p>Кемерово: Наличие на складе</p>
+    </div>
+
+    <div id="catalog">
+        <div class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/3062/3062325.png" alt="Масло">
+            <div class="info">
+                <div>Моторное масло 5W-30</div>
+                <div class="price">4 500 ₽</div>
+            </div>
+            <button class="btn" onclick="order('Масло 5W-30')">Заказать</button>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/806/806055.png" alt="Колодки">
+            <div class="info">
+                <div>Тормозные колодки (перед)</div>
+                <div class="price">2 800 ₽</div>
+            </div>
+            <button class="btn" onclick="order('Колодки')">Заказать</button>
+        </div>
+    </div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand(); // Развернуть на весь экран
+
+        function order(item) {
+            tg.sendData("Заказ: " + item); // Отправка данных боту
+            tg.close();
+        }
+    </script>
+</body>
+</html>
